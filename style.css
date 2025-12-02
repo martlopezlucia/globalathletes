@@ -1,0 +1,168 @@
+/* BODY */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+    color: #222;
+}
+
+/* HEADER */
+header {
+    background-color: #1e88e5;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 10px 0 0 0;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* ABOUT SECTION */
+.about {
+    width: 80%;
+    margin: 30px auto;
+    background: #ffffffcc;
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.about h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: #1e88e5;
+}
+
+.about p {
+    font-size: 1em;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HERO IMAGE */
+.hero img {
+    max-width: 90%;
+    display: block;
+    margin: 30px auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.02);
+}
+
+/* MAP CARDS GRID */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    justify-items: center;
+    margin-top: 30px;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #e0f7fa);
+    border-radius: 20px;
+    padding: 25px 15px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card .flag {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin: 10px 0 5px 0;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.card .sport {
+    font-weight: 600;
+    color: #ff5722;
+}
+
+.card .university {
+    font-size: 0.95em;
+    color: #555;
+}
+
+.card .year {
+    font-size: 0.85em;
+    color: #999;
+}
+
+/* MAP SECTION */
+.map-section {
+    width: 90%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.map-section h2 {
+    color: #1e88e5;
+    margin-bottom: 20px;
+}
+
+/* LEAFLET MAP */
+#map {
+    height: 500px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ADD YOURSELF BUTTON */
+.join {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 18px 36px;
+    background: linear-gradient(135deg, #ff4081, #f50057);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 1.2em;
+    box-shadow: 0 6px 20px rgba(245,0,87,0.4);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(245,0,87,0.6);
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: #eee;
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
