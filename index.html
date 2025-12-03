@@ -3,114 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ohio International Student-Athlete Map</title>
-
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
-    <!-- CSS principal -->
+    <title>Ohio International Athlete Map</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
+
 <body>
 
-    <!-- HEADER -->
     <header>
-        <h1>🌍 Ohio International Student-Athlete Map</h1>
-        <p>Connect international student-athletes from Ohio universities through sports</p>
+        <h1>Ohio International Athlete Map</h1>
+        <p>Discover international student-athletes studying in Ohio. See featured profiles below and add yourself to the interactive map by providing your details!</p>
+        <img src="world_sports.jpg" alt="World Sports" class="header-img">
     </header>
 
-    <!-- ABOUT SECTION -->
-    <section class="about">
-        <h2>About This App</h2>
-        <p>
-            The Ohio International Student-Athlete Map showcases profiles of student-athletes studying in Ohio. 
-            Add your country, sport, university, and graduation year to join the interactive map. 
-            Discover other student-athletes, connect with teammates, and share your athletic journey. 
-            This map focuses on Ohio universities but welcomes students from around the world.
-        </p>
-    </section>
+    <section class="profiles">
+        <h2>Featured Ohio Student-Athletes</h2>
 
-    <!-- HERO IMAGE -->
-    <section class="hero">
-        <img src="world_sports.jpg" alt="World sports">
-    </section>
+        <div class="profile-card">
+            <h3>Lucia Martinez — Xavier University</h3>
+            <p><strong>Country:</strong> Spain</p>
+            <p><strong>Graduation Year:</strong> 2028</p>
+            <p><strong>Sport:</strong> Basketball</p>
+        </div>
 
-    <!-- STUDENT MAP CARDS -->
-    <section class="map">
-        <h2>Student Map</h2>
-        <div class="cards-grid">
-            <!-- España / Xavier University -->
-            <div class="card">
-                <div class="flag">🇪🇸</div>
-                <h3>Spain</h3>
-                <p class="sport">🏀 Basketball</p>
-                <p class="university">Xavier University</p>
-                <p class="year">Graduation Year: 2028</p>
-            </div>
-            <!-- Brazil / Ohio State University -->
-            <div class="card">
-                <div class="flag">🇧🇷</div>
-                <h3>Brazil</h3>
-                <p class="sport">⚽ Soccer</p>
-                <p class="university">Ohio State University</p>
-                <p class="year">Graduation Year: 2026</p>
-            </div>
-            <!-- Croacia / University of Cincinnati -->
-            <div class="card">
-                <div class="flag">🇭🇷</div>
-                <h3>Croatia</h3>
-                <p class="sport">🎾 Tennis</p>
-                <p class="university">University of Cincinnati</p>
-                <p class="year">Graduation Year: 2027</p>
-            </div>
+        <div class="profile-card">
+            <h3>Ivan Horvat — Ohio State University</h3>
+            <p><strong>Country:</strong> Croatia</p>
+            <p><strong>Graduation Year:</strong> 2026</p>
+            <p><strong>Sport:</strong> Soccer</p>
+        </div>
+
+        <div class="profile-card">
+            <h3>Marie Dubois — University of Cincinnati</h3>
+            <p><strong>Country:</strong> France</p>
+            <p><strong>Graduation Year:</strong> 2027</p>
+            <p><strong>Sport:</strong> Tennis</p>
         </div>
     </section>
 
-    <!-- INTERACTIVE MAP -->
     <section class="map-section">
-        <h2>Interactive Ohio Student-Athlete Map</h2>
+        <h2>Interactive Athlete Map</h2>
+        <p>Click the button below to add yourself to the map with your university, graduation year, sport, and name.</p>
         <div id="map"></div>
     </section>
 
-    <!-- ADD YOURSELF -->
-    <section class="join">
-        <h2>Want to join the map?</h2>
-        <a href="https://github.com" class="btn" target="_blank">Add Yourself</a>
-    </section>
+    <button class="add-button" onclick="addYourself()">Add Yourself</button>
 
-    <!-- FOOTER -->
     <footer>
-        <p>© 2025 Ohio International Student-Athlete Map</p>
+        <p>Ohio International Athlete Map | Created for educational purposes</p>
     </footer>
 
-    <!-- LEAFLET MAP SCRIPT -->
 <script>
-    // Inicializa el mapa centrado en Ohio
-    var map = L.map('map').setView([39.9612, -82.9988], 7);
+// ====== INITIALIZE MAP (centered near Cincinnati) ======
+var map = L.map('map').setView([39.1031, -84.5120], 7);
 
-    // Capa de mapa
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap'
+}).addTo(map);
 
-    // Marcadores de ejemplo en Ohio con países internacionales
-    var athletes = [
-        {country: "Spain", university: "Xavier University", lat: 39.1802, lng: -84.4149, sport: "Basketball", graduation: 2028},
-        {country: "Brazil", university: "Ohio State University", lat: 40.0076, lng: -83.0300, sport: "Soccer", graduation: 2026},
-        {country: "Croatia", university: "University of Cincinnati", lat: 39.1312, lng: -84.5150, sport: "Tennis", graduation: 2027},
-        {country: "Germany", university: "University of Akron", lat: 41.0814, lng: -81.5190, sport: "Football", graduation: 2025},
-        {country: "France", university: "Kent State University", lat: 41.1484, lng: -81.3570, sport: "Basketball", graduation: 2026},
-        {country: "Italy", university: "Miami University (Oxford, OH)", lat: 39.5071, lng: -84.7400, sport: "Soccer", graduation: 2027},
-        {country: "Japan", university: "Bowling Green State University", lat: 41.3743, lng: -83.6519, sport: "Baseball", graduation: 2026},
-        {country: "Canada", university: "University of Toledo", lat: 41.6626, lng: -83.5552, sport: "Swimming", graduation: 2028}
-    ];
+// ====== EXISTING MARKERS ======
+L.marker([39.1500, -84.4700]).addTo(map)
+    .bindPopup("<b>Lucia Martinez — Xavier University — Spain (2028) — Basketball</b>");
 
-    // Añadir marcadores al mapa
-    athletes.forEach(function(a) {
-        L.marker([a.lat, a.lng])
-         .addTo(map)
-         .bindPopup("<b>" + a.country + " / " + a.university + "</b><br>Sport: " + a.sport + "<br>Graduation Year: " + a.graduation);
-    });
+L.marker([40.0000, -83.0140]).addTo(map)
+    .bindPopup("<b>Ivan Horvat — Ohio State University — Croatia (2026) — Soccer</b>");
+
+L.marker([39.1320, -84.5150]).addTo(map)
+    .bindPopup("<b>Marie Dubois — University of Cincinnati — France (2027) — Tennis</b>");
+
+
+// ====== ADD YOURSELF FUNCTION ======
+function addYourself() {
+    const name = prompt("Enter your full name:");
+    if (!name) { alert("You must enter your name."); return; }
+
+    const university = prompt("Enter your university name:");
+    if (!university) { alert("You must enter a university."); return; }
+
+    const year = prompt("Enter your graduation year:");
+    if (!year) { alert("You must enter a graduation year."); return; }
+
+    const sport = prompt("Enter your sport:");
+    if (!sport) { alert("You must enter a sport."); return; }
+
+    const country = prompt("Enter your country:");
+    if (!country) { alert("You must enter your country."); return; }
+
+    // Add marker to map using Nominatim API
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(university)}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.length === 0) {
+                alert("University not found.");
+                return;
+            }
+
+            const lat = data[0].lat;
+            const lon = data[0].lon;
+
+            // Add marker to map
+            L.marker([lat, lon])
+                .addTo(map)
+                .bindPopup(`<b>${name} — ${university} — ${country} (${year}) — ${sport}</b>`)
+                .openPopup();
+
+            // Add profile card to top of profiles section
+            const profilesSection = document.querySelector('.profiles');
+            const newCard = document.createElement('div');
+            newCard.className = 'profile-card';
+            newCard.innerHTML = `
+                <h3>${name} — ${university}</h3>
+                <p><strong>Country:</strong> ${country}</p>
+                <p><strong>Graduation Year:</strong> ${year}</p>
+                <p><strong>Sport:</strong> ${sport}</p>
+            `;
+            profilesSection.appendChild(newCard);
+
+            alert("You have been added to the map and profiles!");
+        })
+        .catch(() => alert("There was an error locating the university."));
+}
 </script>
+
+</body>
+</html>
